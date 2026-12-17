@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مادا | مدیریت امور دانش‌آموزی</title>
+<style>
+:root{--bg:#f3f6fb;--panel:#fff;--ink:#17243a;--muted:#718096;--primary:#3157c8;--soft:#eaf0ff;--line:#e5eaf2;--green:#15966b;--red:#d34d5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:10px 14px;background:var(--primary);color:white}.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#17243a;color:white;padding:22px 15px;flex-shrink:0}.brand{font-size:25px;font-weight:bold;padding:8px 12px 24px}.brand small{display:block;font-size:11px;color:#aab8d1;margin-top:7px}.nav button{display:block;width:100%;text-align:right;background:transparent;color:#dbe4f5;margin:5px 0}.nav button.active,.nav button:hover{background:#2b3d5e}.main{flex:1;padding:25px;max-width:1500px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.top h1{font-size:24px;margin:0}.muted{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:15px;box-shadow:0 5px 20px #20365a08}.stat{font-size:28px;font-weight:bold;margin-top:10px}.section{display:none}.section.active{display:block}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.field{margin:10px 0}.field label{display:block;font-size:13px;margin-bottom:6px;color:#53627a}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}textarea{min-height:85px;resize:vertical}.secondary{background:var(--soft);color:var(--primary)}.danger{background:#fff0f1;color:var(--red)}.success{color:var(--green)}table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:11px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}.empty{color:var(--muted);padding:18px;text-align:center}.pill{display:inline-block;background:var(--soft);color:var(--primary);padding:5px 9px;border-radius:20px;font-size:12px}.profile{display:flex;align-items:center;gap:10px}.avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#dce5fa;display:grid;place-items:center}.cards{display:flex;gap:12px;flex-wrap:wrap}.bankcard{width:175px;height:105px;border-radius:15px;padding:13px;color:white;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:3px solid transparent}.bankcard.selected{border-color:#17243a}.c1{background:linear-gradient(135deg,#3455bd,#7a91ed)}.c2{background:linear-gradient(135deg,#087f75,#54b9a7)}.c3{background:linear-gradient(135deg,#693e91,#bd81d2)}.c4{background:linear-gradient(135deg,#26364c,#73859c)}.notice{background:#fff8e8;border:1px solid #f3dfac;padding:12px;border-radius:12px;color:#765d22;font-size:12px}.task{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}.task.done .taskname{text-decoration:line-through;color:var(--muted)}.bar{height:10px;background:#edf1f7;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:var(--primary)}.modal{position:fixed;inset:0;background:#101b30aa;display:none;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{background:white;border-radius:18px;padding:22px;width:min(440px,100%)}@media(max-width:850px){.sidebar{width:190px}.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:600px){.app{display:block}.sidebar{width:100%;padding:12px}.brand{padding:5px 8px 12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;width:auto;margin:3px}.main{padding:15px}.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}}
+</style>
+<meta name="theme-color" content="#17243a"><link rel="icon" type="image/png" href="data:image/png;base64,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"><link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAGQ0lEQVR4nO3c23HUShRG4fYpcoAAIAVXGUfiBAjKCRCJy1VOgQTIAh5Ah7ZK0ujSvS/9r+/tUDDWkfZSt2Zs3338/PVXAUT9530AgCcCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgDQCgLQP3gfQ2tvri/chDO/+4dH7EJq5y/57gRh4f5mDSBkAQx9XthjSBMDQ55MhhhQBHBn+DCc9u5GuR+gA9pzo6CdYQebrFDaArZMa9WQi33ULF0C2E4hlWa5jqADWTlqkE4Zjol/TMJ8ERz9ROGft+kV5Vy9EAAz/2CJH4L4FWjoJDP64ol1v1xUg2slAf0vX13MlcAuA4c/h6bn9cEaKIMQzQCkMf0TT8FtF4MElgAgPP9g2H/oeEcx5zIV5AGx94lsb9tYRRNgKuW+BGP5Ybg25RQSWTN8Gndft/T+PP44M9fdvfa6Z12yY/Ugk+/44zt7Few3/krfXF5MI3H4mmLu/ratbl97Df//w6HKTHO6H4vGPxTs32Zk8BLP392G5ZWlhPhcWK4L7u0Doq0UE2UI6ggAEjDzAV3UPgO1PDFkisN4GsQKI4IF4GQEIYPjXEcDgGP5tXb8VQnH/Px84z713i+H3On6r2WEFaOTp+WVx4Nb+3OJ4bsnyYNwTATSwZ9imECxiODL86hEQwAVnB7pnCGfu/MoREMAJrQa4dQhXtj2qERDAQT3u3FdD2Pvvbw254srAd4PuZL133zt8e49r7+t9//Yo9dYpK8AOXu/itPrxxKN3coU7/4QVYMOVwZ8P0dnXmv7d2dc7O8wqERDAgpaDP//zqyFcPQ68RwAzvX9e9moILY8FBPC/Hnf9vf+mZQwM/zHyAVgP/tbrRP/B9RFJvwsUYfjnr8lDqy3JFSDa4K99jd7v9EAwgAy/FGrpay59m/XT8wvDf5FMANHv+nuPoR76CMeV3fABZB/8uYjHlNnQAWTa7sDHkAGMdtdHP0O+DXr2gymGX8+QARzF4OsaNoA9Q81dH8MGUMr2d2Yy+Chl8ACWMPioDR9A/aERw4+54QMohbs+1g35OUAWP3/8+7zi0xci9SCxAkRUD//Sf8MGAThYG3YisEcAxm4NORHYIgBIIwBIIwBIIwBIIwBIIwBDvMMTDwFAGgEExEphhwAgjQAgjQAgjQAgjQAgjQAgjQAgjQAgjQCM8OFWTAQAaQQAaQQAaQQAaQQAaQQQFO8a2SAASCMASBsiALYLPkY478P8dmh+07KNEYa+lj6ApQsSLYbsQ7N1/D9/vIQ4x2elD+CWaDFkkT3avYYPoEYM21SGviYVQI0Y/lAc+lrqAFpdPLUYWg995ueA1AH0MGoM6nf6NakDqAe0xwWeXjNrCL2HPut5qaUOoNYzhkyrAkN/zDAB1NRiYOjPGzKAWuYYth4uGfo2hg+gljmG+dfoQWXoa1IB1KxiiPRaSxSHviYbQK33u0nRqA99jQBmpuEYLQSGfhkBrBhhVWDobyOAHTLFwNAfQwAHRYyBoT+PAC7wjIGhb4MAGjkTw9EHboa+PQLoYE8M9d/59OVx199DewTQ2TyGtYGuVwOG3s4QvxYliz2DzfDbIgBIIwBIIwBIIwBIIwBIIwBIIwBIIwBIIwBI6xrA/cP7TzXfXmN8+zBim8/JfI5aYgWANAKANAKAtO4B8ByAIyz3/6WwAkAcAUCaSQBsg7CH9fanFFYAiHMLgFUANa95MAvAYjnDOKzmxXQF4FkASzz2/hP3ZwAi0OZ9/c0DWKrb+yTAx9J1t94qu6wAPA9gicdcuG+BJqwCWqJcb7cA2ArpirD1mbiuAESgJ9Lwl1LK3cfPX3+5ffW/1oaeZ4VxRL3GIZ4B1k4Cq8EYog5/KUECKIUIRhV5+EsJsgWqbQ18lJOG27Jcx3ABTLKcQLyX7bqFDaCUfdufiCdVTebrFDqAyZHngKgneiQjXY8UAZTCw3BG0Ye/lEQB1IghrgxDX0sZQI0Y/GUb+lr6AOYIor/MAz83XADAEWE+CQY8EACkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCkEQCk/QZuzKIf92+Y6AAAAABJRU5ErkJggg=="><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand">مادا | MADA<small>مدیریت امور دانش‌آموزی</small></div>
+  <div class="nav">
+    <button class="active" data-page="dashboard">⌂ داشبورد</button>
+    <button data-page="planner">▣ برنامه‌ریز هوشمند</button>
+    <button data-page="tasks">✓ کارها و تکالیف</button>
+    <button data-page="grades">▤ مدیریت نمرات</button>
+    <button data-page="finance">◈ امور مالی</button>
+    <button data-page="settings">⚙ تنظیمات و پشتیبان</button>
+  </div>
+</aside>
+<main class="main">
+  <div class="top"><div><div class="row" style="align-items:center;gap:10px"><button id="backButton" class="secondary" onclick="goBack()" style="display:none;flex:0 0 auto">← برگشت</button><div><h1 id="pageTitle">داشبورد</h1><div class="muted" id="today"></div></div></div></div><div class="profile"><img id="avatar" class="avatar" alt="" /><span id="profileName">دانش‌آموز</span><button class="secondary" onclick="undoChange()" id="undoButton" title="واگرد (Ctrl+Z)">↶ واگرد</button><button class="secondary" onclick="redoChange()" id="redoButton" title="انجام مجدد (Ctrl+Y)">↷ انجام مجدد</button><button class="secondary" onclick="openProfile()">پروفایل</button></div></div>
+  <section id="dashboard" class="section active">
+    <div class="grid">
+      <div class="card"><div class="muted">درس‌ها</div><div class="stat" id="sSubjects">۰</div></div>
+      <div class="card"><div class="muted">کارهای باقی‌مانده</div><div class="stat" id="sTasks">۰</div></div>
+      <div class="card"><div class="muted">موجودی فعلی</div><div class="stat" id="sBalance">۰</div><div class="muted">تومان</div></div>
+      <div class="card"><div class="muted">معدل کل</div><div class="stat" id="sAverage">—</div></div>
+    </div>
+    <div class="card"><h3>نمای کلی مادا</h3><p class="muted">از منوی کنار صفحه برای مدیریت برنامه‌ها، تکالیف، نمرات و امور مالی استفاده کن.</p><div id="dashTasks"></div></div>
+  </section>
+  <section id="planner" class="section">
+    <div class="card"><h3>برنامه‌ریز هوشمند</h3><p class="muted">برنامه‌ات را بنویس تا مادا موضوع‌ها و کارهای مختلف را تشخیص دهد.</p>
+      <div class="field"><label>متن برنامه</label><textarea id="planText" placeholder="مثلاً فردا امتحان ریاضی دارم و باید فصل دوم را مرور کنم و تکلیف علوم را انجام بدهم"></textarea></div>
+      <button onclick="analyzePlan()">تحلیل و پیشنهاد برنامه</button><div id="planResults"></div>
+    </div>
+    <div class="card"><h3>افزودن برنامه دستی</h3><div class="row"><div class="field"><label>عنوان</label><input id="manualTitle" placeholder="مثلاً مطالعه علوم"></div><div class="field"><label>تاریخ</label><input id="manualDate" placeholder="۱۴۰۵/۰۹/۱۷"></div><div class="field"><label>ساعت</label><input id="manualTime" type="time"></div></div><button onclick="addManualTask()">افزودن به کارها</button></div>
+  </section>
+  <section id="tasks" class="section"><div class="card"><h3>کارها و تکالیف</h3><div id="taskList"></div></div></section>
+  <section id="grades" class="section">
+    <div class="card"><h3>ثبت نمره</h3><div class="row"><div class="field"><label>نام درس</label><input id="gSubject" placeholder="ریاضی"></div><div class="field"><label>نمره از ۲۰</label><input id="gScore" type="number" min="0" max="20" step=".25"></div><div class="field"><label>ضریب / اهمیت</label><input id="gWeight" type="number" min="1" value="1"></div><div class="field"><label>تاریخ آزمون</label><input id="gDate" placeholder="۱۴۰۵/۰۹/۱۷"></div></div><button onclick="addGrade()">ثبت نمره</button></div>
+    <div class="card"><h3>کارنامه و پیشرفت</h3><div id="gradeSummary"></div><div id="gradeTable"></div></div>
+  </section>
+  <section id="finance" class="section">
+    <div class="card"><h3>مدیریت حساب و امور مالی کودک</h3><div class="notice">این بخش فقط برای ثبت شخصی درآمد و هزینه است و به بانک یا حساب واقعی متصل نیست. طرح کارت‌ها صرفاً نمایشی هستند.</div>
+      <div class="field"><label>موجودی اولیه (وارد کردن یا تغییر موجودی آغازین)</label><input id="initialBalance" type="number" placeholder="مثلاً ۵۰۰۰۰۰"></div><button onclick="saveInitial()">ذخیره موجودی اولیه</button>
+      <h4>انتخاب طرح کارت نمایشی</h4><div class="cards"><div class="bankcard c1" data-card="آبی" onclick="chooseCard(this)">MADA<small>•••• •••• •••• ۱۴۰۵</small></div><div class="bankcard c2" data-card="سبز" onclick="chooseCard(this)">MADA<small>•••• •••• •••• ۱۴۰۵</small></div><div class="bankcard c3" data-card="بنفش" onclick="chooseCard(this)">MADA<small>•••• •••• •••• ۱۴۰۵</small></div><div class="bankcard c4" data-card="تیره" onclick="chooseCard(this)">MADA<small>•••• •••• •••• ۱۴۰۵</small></div></div>
+      <p class="muted" id="chosenCard">طرحی انتخاب نشده است.</p>
+    </div>
+    <div class="card"><h3>ثبت تراکنش</h3><div class="row"><div class="field"><label>نوع تراکنش</label><select id="txType"><option value="in">واریز / درآمد</option><option value="out">برداشت / هزینه</option></select></div><div class="field"><label>مبلغ (تومان)</label><input id="txAmount" type="number" min="1"></div><div class="field"><label>عنوان</label><input id="txTitle" placeholder="مثلاً پول توجیبی"></div></div><button onclick="addTransaction()">ثبت تراکنش</button><h3>موجودی: <span id="balanceText">۰</span> تومان</h3><div id="txTable"></div></div>
+  </section>
+  <section id="settings" class="section"><div class="card"><h3>پشتیبان‌گیری خودکار ۱۰ روزه</h3><p class="muted">مادا هنگام باز شدن و استفاده، روزی یک نسخه پشتیبان نگه می‌دارد و نسخه‌های قدیمی‌تر از ۱۰ روز را پاک می‌کند.</p><div id="autoBackupList"></div><button class="secondary" onclick="createAutoBackup(true)">ایجاد پشتیبان همین حالا</button></div><div class="card"><h3>نصب مادا</h3><p class="muted">برای نصب برنامه روی دستگاه، دکمه زیر را بزن. مرورگر اجازه نصب را از تو می‌پرسد.</p><button id="installButton" onclick="installMada()">نصب مادا</button><div id="installHelp" class="muted" style="margin-top:8px"></div></div><div class="card"><h3>پشتیبان‌گیری از اطلاعات</h3><p class="muted">اطلاعات در همین مرورگر ذخیره می‌شوند. برای انتقال به دستگاه دیگر، فایل پشتیبان بگیر.</p><button onclick="backup()">دریافت فایل پشتیبان</button> <label class="pill" for="restoreFile" style="cursor:pointer">بازیابی پشتیبان</label><input id="restoreFile" type="file" accept=".json,application/json" hidden onchange="restoreBackup(event)"></div><div class="card"><h3>درباره مادا</h3><p>مادا | نسخه مستقل HTML — قابل اجرا در مرورگر و بدون نیاز به اینترنت.</p><button class="danger" onclick="resetAll()">پاک‌کردن همه اطلاعات</button></div></section>
+</main>
+</div>
+<div class="modal" id="profileModal"><div class="modalbox"><h3>ساخت پروفایل دانش‌آموز</h3><div class="field"><label>نام کوچک</label><input id="pName" placeholder="نام دانش‌آموز"></div><div class="field"><label>تصویر پروفایل (اختیاری)</label><input id="pPhoto" type="file" accept="image/*"></div><button onclick="saveProfile()">ذخیره پروفایل</button> <button class="secondary" onclick="closeProfile()">بعداً</button></div></div>
+<script>
+const KEY='mada_standalone_v1';
+let data={profile:{name:'',photo:''},tasks:[],grades:[],transactions:[],initialBalance:0,card:'',};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x)data={...data,...x,profile:{...data.profile,...(x.profile||{})}}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+const fa=n=>Number(n||0).toLocaleString('fa-IR');
+function todayText(){return new Intl.DateTimeFormat('fa-IR',{dateStyle:'full'}).format(new Date())}
+document.getElementById('today').textContent=todayText();
+const titles={dashboard:'داشبورد',planner:'برنامه‌ریز هوشمند',tasks:'کارها و تکالیف',grades:'مدیریت نمرات',finance:'امور مالی',settings:'تنظیمات'};
+let pageHistory=['dashboard'];
+function showPage(page, push=true){
+ if(!titles[page]) return;
+ const current=document.querySelector('.section.active')?.id||'dashboard';
+ if(push && current!==page){pageHistory.push(page);}
+ document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===page));
+ document.getElementById('pageTitle').textContent=titles[page];
+ document.getElementById('backButton').style.display=page==='dashboard'?'none':'inline-block';
+}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page,true)));
+function goBack(){
+ if(pageHistory.length>1) pageHistory.pop();
+ const previous=pageHistory[pageHistory.length-1]||'dashboard';
+ showPage(previous,false);
+}
+
+function openProfile(){document.getElementById('profileModal').classList.add('show');document.getElementById('pName').value=data.profile.name||''}
+function closeProfile(){document.getElementById('profileModal').classList.remove('show')}
+function saveProfile(){recordUndo();data.profile.name=document.getElementById('pName').value.trim()||'دانش‌آموز';const f=document.getElementById('pPhoto').files[0];if(f){const r=new FileReader();r.onload=()=>{data.profile.photo=r.result;save();closeProfile()};r.readAsDataURL(f)}else{save();closeProfile()}}
+function balance(){return Number(data.initialBalance||0)+data.transactions.reduce((s,t)=>s+(t.type==='in'?1:-1)*Number(t.amount),0)}
+
+// تاریخچه تغییرات برای واگرد و انجام مجدد
+const madaUndoStack=[];
+const madaRedoStack=[];
+const MADA_HISTORY_LIMIT=60;
+function updateHistoryButtons(){
+ const u=document.getElementById('undoButton'),r=document.getElementById('redoButton');
+ if(u)u.disabled=madaUndoStack.length===0;
+ if(r)r.disabled=madaRedoStack.length===0;
+}
+function recordUndo(){
+ madaUndoStack.push(JSON.stringify(data));
+ if(madaUndoStack.length>MADA_HISTORY_LIMIT)madaUndoStack.shift();
+ madaRedoStack.length=0;
+ updateHistoryButtons();
+}
+function undoChange(){
+ if(!madaUndoStack.length)return;
+ madaRedoStack.push(JSON.stringify(data));
+ data=JSON.parse(madaUndoStack.pop());
+ save();
+ updateHistoryButtons();
+}
+function redoChange(){
+ if(!madaRedoStack.length)return;
+ madaUndoStack.push(JSON.stringify(data));
+ if(madaUndoStack.length>MADA_HISTORY_LIMIT)madaUndoStack.shift();
+ data=JSON.parse(madaRedoStack.pop());
+ save();
+ updateHistoryButtons();
+}
+document.addEventListener('keydown',e=>{
+ if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'){
+  e.preventDefault();undoChange();
+ }else if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))){
+  e.preventDefault();redoChange();
+ }
+});
+
+function addManualTask(){const title=document.getElementById('manualTitle').value.trim();if(!title)return alert('عنوان برنامه را وارد کن.');recordUndo();data.tasks.push({id:Date.now()+Math.random(),title,date:document.getElementById('manualDate').value,time:document.getElementById('manualTime').value,done:false});document.getElementById('manualTitle').value='';save()}
+function analyzePlan(){const t=document.getElementById('planText').value.trim();if(!t)return alert('متن برنامه را بنویس.');const rules=[['امتحان',/امتحان|آزمون|تست/i,'آمادگی برای امتحان'],['مرور',/مرور|دوباره.?خوانی|مرورکردن/i,'جلسه مرور درس'],['تکلیف',/تکلیف|مشق|تمرین.?های.?کتاب/i,'انجام تکلیف'],['تمرین',/تمرین|حل.?سوال|حل.?مسئله/i,'تمرین و حل سؤال'],['مطالعه',/مطالعه|بخوانم|بخونم|خواندن/i,'زمان مطالعه'],['پروژه',/پروژه|تحقیق|ارائه/i,'پیشبرد پروژه'],['استراحت',/استراحت|休息/i,'زمان استراحت']];let found=[];for(const [key,re,label] of rules)if(re.test(t))found.push({key,label});const subject=(t.match(/ریاضی|علوم|فارسی|عربی|انگلیسی|مطالعات|قرآن|دینی/i)||[])[0];const date=/فردا/.test(t)?'فردا':/امروز/.test(t)?'امروز':'تاریخ دلخواه';if(!found.length)found=[{key:'general',label:'بررسی و انجام برنامه'}];const box=document.getElementById('planResults');box.innerHTML='<h4>پیشنهادهای شناسایی‌شده</h4>'+found.map((x,i)=>`<div class="task"><div><b>${x.label}</b><div class="muted">${subject?'درس: '+subject+' • ':''}${date}</div></div><button onclick="commitSuggested(${i})">افزودن</button></div>`).join('')+'<button class="secondary" onclick="commitAll()">افزودن همه پیشنهادها</button>';window.lastSuggestions=found.map(x=>({title:(subject?subject+' - ':'')+x.label,date:date==='فردا'?'فردا':date==='امروز'?'امروز':''}))}
+function commitSuggested(i){if(!window.lastSuggestions?.[i])return;recordUndo();data.tasks.push({...window.lastSuggestions[i],id:Date.now()+Math.random(),done:false});save()}
+function commitAll(){if(!window.lastSuggestions?.length)return;recordUndo();window.lastSuggestions.forEach(x=>data.tasks.push({...x,id:Date.now()+Math.random(),done:false}));save()}
+function toggleTask(id){const x=data.tasks.find(t=>t.id===id);if(!x)return;recordUndo();x.done=!x.done;save()}
+function deleteTask(id){if(!data.tasks.some(t=>t.id===id))return;recordUndo();data.tasks=data.tasks.filter(t=>t.id!==id);save()}
+function addGrade(){const subject=document.getElementById('gSubject').value.trim(),score=Number(document.getElementById('gScore').value),weight=Math.max(1,Number(document.getElementById('gWeight').value||1));if(!subject||document.getElementById('gScore').value===''||score<0||score>20)return alert('نام درس و نمره معتبر از ۰ تا ۲۰ را وارد کن.');recordUndo();data.grades.push({id:Date.now()+Math.random(),subject,score,weight,date:document.getElementById('gDate').value});save();document.getElementById('gSubject').value='';document.getElementById('gScore').value=''}
+function addTransaction(){const amount=Number(document.getElementById('txAmount').value),title=document.getElementById('txTitle').value.trim();if(!amount||amount<1||!title)return alert('مبلغ و عنوان را درست وارد کن.');if(document.getElementById('txType').value==='out'&&amount>balance())return alert('موجودی برای این برداشت کافی نیست.');recordUndo();data.transactions.push({id:Date.now()+Math.random(),type:document.getElementById('txType').value,amount,title,date:todayText()});save();document.getElementById('txAmount').value='';document.getElementById('txTitle').value=''}
+function saveInitial(){const v=Number(document.getElementById('initialBalance').value);if(v<0)return alert('موجودی نمی‌تواند منفی باشد.');if(v===Number(data.initialBalance||0))return;recordUndo();data.initialBalance=v;save()}
+function chooseCard(el){if(data.card===el.dataset.card)return;recordUndo();document.querySelectorAll('.bankcard').forEach(x=>x.classList.remove('selected'));el.classList.add('selected');data.card=el.dataset.card;document.getElementById('chosenCard').textContent='طرح انتخاب‌شده: '+data.card;save()}
+function addGradeDelete(id){if(!data.grades.some(g=>g.id===id))return;recordUndo();data.grades=data.grades.filter(g=>g.id!==id);save()}
+function backup(){const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='mada-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function restoreBackup(e){const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x||!Array.isArray(x.tasks)||!Array.isArray(x.grades))throw 0;recordUndo();data={...data,...x};save();alert('اطلاعات بازیابی شد.')}catch(_){alert('فایل پشتیبان معتبر نیست.')}};r.readAsText(f)}
+function resetAll(){if(confirm('همه اطلاعات مادا پاک شود؟')){recordUndo();localStorage.removeItem(KEY);data={profile:{name:'',photo:''},tasks:[],grades:[],transactions:[],initialBalance:0,card:''};render()}}
+function render(){
+document.getElementById('profileName').textContent=data.profile.name||'دانش‌آموز';document.getElementById('avatar').src=data.profile.photo||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ccircle cx=%2250%22 cy=%2250%22 r=%2250%22 fill=%22%23dce5fa%22/%3E%3Ctext x=%2250%22 y=%2264%22 text-anchor=%22middle%22 font-size=%2245%22 fill=%22%233157c8%22%3E☺%3C/text%3E%3C/svg%3E';
+document.getElementById('sSubjects').textContent=fa(new Set(data.grades.map(g=>g.subject)).size);document.getElementById('sTasks').textContent=fa(data.tasks.filter(t=>!t.done).length);document.getElementById('sBalance').textContent=fa(balance());document.getElementById('balanceText').textContent=fa(balance());
+const avg=data.grades.length?data.grades.reduce((s,g)=>s+g.score*g.weight,0)/data.grades.reduce((s,g)=>s+g.weight,0):null;document.getElementById('sAverage').textContent=avg===null?'—':avg.toFixed(2).replace('.', '٫');
+const taskHtml=data.tasks.length?data.tasks.map(t=>`<div class="task ${t.done?'done':''}"><div><span class="taskname">${esc(t.title)}</span><div class="muted">${esc(t.date||'بدون تاریخ')} ${t.time?' • '+esc(t.time):''}</div></div><div><button class="secondary" onclick="toggleTask(${t.id})">${t.done?'برگرداندن':'انجام شد'}</button> <button class="danger" onclick="deleteTask(${t.id})">حذف</button></div></div>`).join(''):'<div class="empty">هنوز کاری ثبت نشده است.</div>';document.getElementById('taskList').innerHTML=taskHtml;document.getElementById('dashTasks').innerHTML='<h4>کارهای نزدیک</h4>'+taskHtml;
+document.getElementById('gradeTable').innerHTML=data.grades.length?'<table><tr><th>درس</th><th>نمره</th><th>ضریب</th><th>تاریخ</th><th></th></tr>'+data.grades.map(g=>`<tr><td>${esc(g.subject)}</td><td>${fa(g.score)}</td><td>${fa(g.weight)}</td><td>${esc(g.date||'—')}</td><td><button class="danger" onclick="addGradeDelete(${g.id})">حذف</button></td></tr>`).join('')+'</table>':'<div class="empty">هنوز نمره‌ای ثبت نشده است.</div>';
+const groups={};data.grades.forEach(g=>(groups[g.subject]??=[]).push(g));document.getElementById('gradeSummary').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([s,a])=>{const m=a.reduce((v,g)=>v+g.score*g.weight,0)/a.reduce((v,g)=>v+g.weight,0);return `<div style="margin:13px 0"><div class="row"><b>${esc(s)}</b><span style="text-align:left">${m.toFixed(2)} از ۲۰</span></div><div class="bar"><span style="width:${m/20*100}%"></span></div></div>`}).join(''):'<div class="empty">برای نمایش پیشرفت، نمره ثبت کن.</div>';
+document.getElementById('txTable').innerHTML=data.transactions.length?'<table><tr><th>عنوان</th><th>نوع</th><th>مبلغ</th><th>تاریخ</th></tr>'+data.transactions.slice().reverse().map(t=>`<tr><td>${esc(t.title)}</td><td class="${t.type==='in'?'success':''}">${t.type==='in'?'واریز':'برداشت'}</td><td>${t.type==='in'?'+':'−'}${fa(t.amount)}</td><td>${esc(t.date)}</td></tr>`).join('')+'</table>':'<div class="empty">تراکنشی ثبت نشده است.</div>';
+document.getElementById('initialBalance').value=data.initialBalance||0;document.getElementById('chosenCard').textContent=data.card?'طرح انتخاب‌شده: '+data.card:'طرحی انتخاب نشده است.';document.querySelectorAll('.bankcard').forEach(x=>x.classList.toggle('selected',x.dataset.card===data.card));
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+load();render();updateHistoryButtons();if(!data.profile.name)setTimeout(openProfile,350);
+
+// پشتیبان‌گیری خودکار روزانه؛ نگهداری حداکثر ۱۰ روز
+const AUTO_BACKUP_KEY='mada_auto_backups_v1';
+function getAutoBackups(){try{return JSON.parse(localStorage.getItem(AUTO_BACKUP_KEY)||'[]')}catch(e){return []}}
+function createAutoBackup(manual=false){
+ try{
+  const today=new Date().toISOString().slice(0,10);
+  let backups=getAutoBackups();
+  backups=backups.filter(b=>b.date!==today);
+  backups.push({date:today,createdAt:new Date().toISOString(),data:JSON.parse(JSON.stringify(data))});
+  backups=backups.sort((a,b)=>a.date.localeCompare(b.date)).slice(-10);
+  localStorage.setItem(AUTO_BACKUP_KEY,JSON.stringify(backups));
+  renderAutoBackups();
+  if(manual) alert('نسخه پشتیبان ذخیره شد.');
+ }catch(e){if(manual) alert('ذخیره پشتیبان انجام نشد؛ فضای ذخیره‌سازی مرورگر کافی نیست.');}
+}
+function restoreAutoBackup(date){
+ const item=getAutoBackups().find(b=>b.date===date);
+ if(!item)return alert('این نسخه پیدا نشد.');
+ if(!confirm('اطلاعات فعلی با نسخه پشتیبان این روز جایگزین شود؟'))return;
+ recordUndo(); data=item.data; save(); alert('بازیابی انجام شد.');
+}
+function deleteAutoBackup(date){
+ localStorage.setItem(AUTO_BACKUP_KEY,JSON.stringify(getAutoBackups().filter(b=>b.date!==date)));
+ renderAutoBackups();
+}
+function renderAutoBackups(){
+ const el=document.getElementById('autoBackupList'); if(!el)return;
+ const backups=getAutoBackups().slice().sort((a,b)=>b.date.localeCompare(a.date));
+ el.innerHTML=backups.length?backups.map(b=>`<div class="task"><div><b>${esc(b.date)}</b><div class="muted">نسخه پشتیبان مادا</div></div><div><button class="secondary" onclick="restoreAutoBackup('${b.date}')">بازیابی</button> <button class="danger" onclick="deleteAutoBackup('${b.date}')">حذف</button></div></div>`).join(''):'<div class="empty">هنوز نسخه‌ای ذخیره نشده است.</div>';
+}
+const autoBackupOriginalRender=render;
+render=function(){autoBackupOriginalRender();renderAutoBackups();};
+createAutoBackup(false);
+
+// نصب PWA؛ مرورگر فقط پس از تأیید کاربر نصب را انجام می‌دهد.
+let madaInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{
+ e.preventDefault(); madaInstallPrompt=e;
+ const btn=document.getElementById('installButton');
+ if(btn) btn.textContent='نصب مادا';
+ const help=document.getElementById('installHelp');
+ if(help) help.textContent='آماده نصب است؛ برای ادامه روی دکمه نصب بزن.';
+});
+window.addEventListener('appinstalled',()=>{
+ madaInstallPrompt=null;
+ const btn=document.getElementById('installButton');
+ if(btn) btn.textContent='مادا نصب شد';
+ const help=document.getElementById('installHelp');
+ if(help) help.textContent='برنامه با موفقیت نصب شد.';
+});
+async function installMada(){
+ if(madaInstallPrompt){
+  madaInstallPrompt.prompt();
+  await madaInstallPrompt.userChoice;
+  madaInstallPrompt=null;
+ }else{
+  document.getElementById('installHelp').textContent='اگر دکمه نصب نمایش داده نمی‌شود، فایل‌ها را روی یک نشانی HTTPS باز کن و از منوی مرورگر گزینه Install app یا Add to Home Screen را انتخاب کن.';
+ }
+}
+if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
+}
+
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script></body>
+</html>
